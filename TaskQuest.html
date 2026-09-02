@@ -1,441 +1,793 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TaskQuest – Plan. Focus. Conquer.</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskQuest | Level Up Your Life</title>
 
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- ════════ LOGIN SCREEN ════════ -->
-<div id="authScreen">
-  <div class="auth-wrap">
-    <div class="auth-logo">
-      <span class="bolt">⚡</span>
+  <!-- Animated background -->
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <!-- AUTH SCREEN -->
+
+  <section class="auth-screen" id="authScreen">
+
+```
+<div class="auth-card glass">
+
+  <div class="logo auth-logo">
+    <div class="logo-icon">⚔️</div>
+    <div>
       <h1>TaskQuest</h1>
-      <p>Plan. Focus. Conquer.</p>
-    </div>
-
-    <!-- LOGIN CARD -->
-    <div class="auth-card" id="loginCard">
-      <h2>👋 Welcome Back!</h2>
-      <p class="sub">Login to continue your quest journey.</p>
-      <div class="af"><label>Username</label><input type="text" id="li-user" placeholder="Enter your username"></div>
-      <div class="af"><label>Password</label><input type="password" id="li-pass" placeholder="Enter your password"></div>
-      <button class="abtn" id="loginBtn">Login 🚀</button>
-      <div class="auth-link">Don't have an account? <span id="goSignup">Sign Up</span></div>
-    </div>
-
-    <!-- SIGNUP CARD -->
-    <div class="auth-card" id="signupCard" style="display:none">
-      <h2>✨ Create Account</h2>
-      <p class="sub">Join TaskQuest and start leveling up your life!</p>
-      <div class="af"><label>Choose a Username</label><input type="text" id="su-user" placeholder="e.g. john_doe"></div>
-      <div class="af"><label>Password</label><input type="password" id="su-pass" placeholder="Min 4 characters"></div>
-      <button class="abtn" id="signupBtn">Create Account ✨</button>
-      <div class="auth-link">Already have an account? <span id="goLogin">Login</span></div>
+      <p>Level up your real life</p>
     </div>
   </div>
-</div>
 
-<!-- ════════ ONBOARDING SCREEN ════════ -->
-<div id="obScreen">
-  <div class="ob-wrap">
-
-    <!-- STEP 1: Basic Info -->
-    <div class="ob-step active" id="obs1">
-      <div class="ob-dots" id="dots1"></div>
-      <div class="ob-card">
-        <h2>👋 Tell us about you</h2>
-        <p class="sub">We'll personalize your TaskQuest experience!</p>
-        <div class="af"><label>Your Full Name</label><input type="text" id="ob-name" placeholder="e.g. John Doe"></div>
-        <div class="af"><label>Your Role / Title</label><input type="text" id="ob-role" placeholder="e.g. Full Stack Developer"></div>
-        <div class="af"><label>City / Location</label><input type="text" id="ob-city" placeholder="e.g. Chennai, India"></div>
-        <div class="af"><label>Bio (optional)</label><textarea id="ob-bio" placeholder="A short intro about yourself..."></textarea></div>
-        <button class="ob-next" id="obNext1">Next →</button>
-      </div>
-    </div>
-
-    <!-- STEP 2: Avatar -->
-    <div class="ob-step" id="obs2">
-      <div class="ob-dots" id="dots2"></div>
-      <div class="ob-card">
-        <h2>🎨 Choose Your Avatar</h2>
-        <p class="sub">Pick an avatar that represents you!</p>
-        <div class="ob-avatars" id="avGrid">
-          <div class="ob-av sel" data-av="👨‍💻">👨‍💻</div>
-          <div class="ob-av" data-av="👩‍💻">👩‍💻</div>
-          <div class="ob-av" data-av="🧑‍🎓">🧑‍🎓</div>
-          <div class="ob-av" data-av="👨‍🔬">👨‍🔬</div>
-          <div class="ob-av" data-av="👩‍🚀">👩‍🚀</div>
-          <div class="ob-av" data-av="🦸">🦸</div>
-          <div class="ob-av" data-av="🧙">🧙</div>
-          <div class="ob-av" data-av="🥷">🥷</div>
-          <div class="ob-av" data-av="🦊">🦊</div>
-          <div class="ob-av" data-av="🐉">🐉</div>
-        </div>
-        <button class="ob-next" id="obNext2">Next →</button>
-        <div class="ob-back" id="obBack2">← Back</div>
-      </div>
-    </div>
-
-    <!-- STEP 3: Goals -->
-    <div class="ob-step" id="obs3">
-      <div class="ob-dots" id="dots3"></div>
-      <div class="ob-card">
-        <h2>🎯 Your Goals</h2>
-        <p class="sub">Select all that apply. We'll create quests just for you!</p>
-        <div class="ob-goals" id="goalGrid">
-          <div class="ob-goal sel" data-g="coding"><div class="gi">💻</div><div class="gn">Coding Skills</div><div class="gs">Build dev skills</div></div>
-          <div class="ob-goal" data-g="dsa"><div class="gi">🧠</div><div class="gn">DSA / Interviews</div><div class="gs">Crack coding interviews</div></div>
-          <div class="ob-goal" data-g="fitness"><div class="gi">💪</div><div class="gn">Fitness & Health</div><div class="gs">Stay active</div></div>
-          <div class="ob-goal" data-g="learning"><div class="gi">📚</div><div class="gn">Continuous Learning</div><div class="gs">Read, watch, grow</div></div>
-          <div class="ob-goal" data-g="mindfulness"><div class="gi">🧘</div><div class="gn">Mindfulness</div><div class="gs">Meditate & stay calm</div></div>
-          <div class="ob-goal" data-g="career"><div class="gi">🚀</div><div class="gn">Career Growth</div><div class="gs">Land your dream job</div></div>
-        </div>
-        <button class="ob-next" id="obNext3">Next →</button>
-        <div class="ob-back" id="obBack3">← Back</div>
-      </div>
-    </div>
-
-    <!-- STEP 4: Pet -->
-    <div class="ob-step" id="obs4">
-      <div class="ob-dots" id="dots4"></div>
-      <div class="ob-card">
-        <h2>🐾 Choose Your Buddy</h2>
-        <p class="sub">Your buddy will keep you motivated every day!</p>
-        <div class="ob-pets" id="petGrid">
-          <div class="ob-pet sel" data-pet="🐼" data-pn="Peppy"><div class="pe">🐼</div><div class="pn">Peppy</div></div>
-          <div class="ob-pet" data-pet="🦊" data-pn="Foxy"><div class="pe">🦊</div><div class="pn">Foxy</div></div>
-          <div class="ob-pet" data-pet="🐶" data-pn="Buddy"><div class="pe">🐶</div><div class="pn">Buddy</div></div>
-          <div class="ob-pet" data-pet="🐱" data-pn="Kitty"><div class="pe">🐱</div><div class="pn">Kitty</div></div>
-          <div class="ob-pet" data-pet="🐸" data-pn="Ribbit"><div class="pe">🐸</div><div class="pn">Ribbit</div></div>
-          <div class="ob-pet" data-pet="🦋" data-pn="Flutter"><div class="pe">🦋</div><div class="pn">Flutter</div></div>
-          <div class="ob-pet" data-pet="🦄" data-pn="Starla"><div class="pe">🦄</div><div class="pn">Starla</div></div>
-          <div class="ob-pet" data-pet="🐲" data-pn="Draco"><div class="pe">🐲</div><div class="pn">Draco</div></div>
-        </div>
-        <button class="ob-next" id="obNext4">Next →</button>
-        <div class="ob-back" id="obBack4">← Back</div>
-      </div>
-    </div>
-
-    <!-- STEP 5: All Set -->
-    <div class="ob-step" id="obs5">
-      <div class="ob-card" style="text-align:center;padding:36px 28px">
-        <span class="splash-emoji" id="splashEmoji">🎉</span>
-        <div style="font-size:1.4rem;font-weight:900;margin-bottom:6px" id="splashTitle">You're all set!</div>
-        <div style="font-size:.82rem;color:var(--tm);line-height:1.6;margin-bottom:16px" id="splashSub">Welcome to TaskQuest. Your journey starts now!</div>
-        <div style="font-size:3.5rem;margin-bottom:8px" id="splashPet">🐼</div>
-        <div style="font-size:.8rem;color:var(--tm);margin-bottom:20px" id="splashPetMsg">"Ready to go on this adventure with you!" 🌟</div>
-        <button class="ob-next" id="obFinish">Start Your Quest! ⚡</button>
-      </div>
-    </div>
+  <div class="auth-tabs">
+    <button class="auth-tab active" data-auth="login">Login</button>
+    <button class="auth-tab" data-auth="signup">Create Account</button>
   </div>
+
+  <div class="auth-form" id="loginForm">
+    <label>Username</label>
+    <input type="text" id="loginUsername" placeholder="Enter your username">
+
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="Enter your password">
+
+    <button class="primary-btn full-btn" id="loginBtn">
+      Enter Quest <span>→</span>
+    </button>
+
+    <p class="auth-hint">New here? Create an account and start your journey.</p>
+  </div>
+
+  <div class="auth-form hidden" id="signupForm">
+    <label>Username</label>
+    <input type="text" id="signupUsername" placeholder="Choose a username">
+
+    <label>Password</label>
+    <input type="password" id="signupPassword" placeholder="Choose a password">
+
+    <button class="primary-btn full-btn" id="signupBtn">
+      Start Your Quest ⚡
+    </button>
+  </div>
+
 </div>
+```
 
-<!-- ════════ APP SCREEN ════════ -->
-<div id="appScreen">
+  </section>
 
+  <!-- ONBOARDING -->
+
+  <section class="onboarding-screen hidden" id="onboardingScreen">
+
+```
+<div class="onboarding-card glass">
+
+  <div class="step-indicator">
+    <div class="step active">1</div>
+    <div class="step-line"></div>
+    <div class="step">2</div>
+    <div class="step-line"></div>
+    <div class="step">3</div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="onboarding-step active" id="step1">
+
+    <div class="step-icon">👋</div>
+    <h2>Welcome, Adventurer!</h2>
+    <p>Let's create your hero profile.</p>
+
+    <input type="text" id="heroName" placeholder="Your name">
+    <input type="text" id="heroRole" placeholder="Your role or goal (e.g. Developer)">
+
+    <button class="primary-btn next-step" data-next="2">
+      Continue →
+    </button>
+
+  </div>
+
+  <!-- Step 2 -->
+  <div class="onboarding-step" id="step2">
+
+    <div class="step-icon">🧑‍🚀</div>
+    <h2>Choose Your Avatar</h2>
+    <p>Your avatar represents you in TaskQuest.</p>
+
+    <div class="avatar-grid">
+      <button class="avatar-option selected">🧑‍💻</button>
+      <button class="avatar-option">🧙</button>
+      <button class="avatar-option">🦸</button>
+      <button class="avatar-option">🥷</button>
+      <button class="avatar-option">🧑‍🚀</button>
+      <button class="avatar-option">🤖</button>
+    </div>
+
+    <div class="step-actions">
+      <button class="secondary-btn prev-step" data-prev="1">← Back</button>
+      <button class="primary-btn next-step" data-next="3">Continue →</button>
+    </div>
+
+  </div>
+
+  <!-- Step 3 -->
+  <div class="onboarding-step" id="step3">
+
+    <div class="step-icon">🐉</div>
+    <h2>Choose Your Quest Buddy</h2>
+    <p>A companion will join your productivity journey.</p>
+
+    <div class="pet-choice-grid">
+
+      <button class="pet-choice selected" data-pet="🐼">
+        <span>🐼</span>
+        <small>Panda</small>
+      </button>
+
+      <button class="pet-choice" data-pet="🦊">
+        <span>🦊</span>
+        <small>Fox</small>
+      </button>
+
+      <button class="pet-choice" data-pet="🐲">
+        <span>🐲</span>
+        <small>Dragon</small>
+      </button>
+
+      <button class="pet-choice" data-pet="🐱">
+        <span>🐱</span>
+        <small>Cat</small>
+      </button>
+
+    </div>
+
+    <div class="step-actions">
+      <button class="secondary-btn prev-step" data-prev="2">← Back</button>
+      <button class="primary-btn" id="finishOnboarding">
+        Begin Adventure ⚔️
+      </button>
+    </div>
+
+  </div>
+
+</div>
+```
+
+  </section>
+
+  <!-- MAIN APP -->
+
+  <div class="app hidden" id="app">
+
+```
+<!-- SIDEBAR -->
 <aside class="sidebar">
+
   <div class="logo">
-    <div class="logo-t"><span class="bolt">⚡</span>TaskQuest</div>
-    <div class="logo-sub">Plan. Focus. Conquer.</div>
+    <div class="logo-icon">⚔️</div>
+    <div>
+      <h1>TaskQuest</h1>
+      <p>Your life. Your adventure.</p>
+    </div>
   </div>
-  <nav class="nav">
-    <div class="ni active" data-page="home">🏠 Home</div>
-    <div class="ni" data-page="quests">🎯 Quests</div>
-    <div class="ni" data-page="garden">🌿 Garden</div>
-    <div class="ni" data-page="pet">🐾 Pet</div>
-    <div class="ni" data-page="achievements">🏆 Achievements</div>
-    <div class="ni" data-page="stats">📊 Stats</div>
-    <div class="ni" data-page="leaderboard">🥇 Leaderboard</div>
-    <div class="ni" data-page="settings">⚙️ Settings</div>
+
+  <nav class="nav-menu">
+
+    <button class="nav-item active" data-page="dashboard">
+      <span>🏠</span>
+      <span>Dashboard</span>
+    </button>
+
+    <button class="nav-item" data-page="quests">
+      <span>🎯</span>
+      <span>Quests</span>
+    </button>
+
+    <button class="nav-item" data-page="garden">
+      <span>🌱</span>
+      <span>Focus Garden</span>
+    </button>
+
+    <button class="nav-item" data-page="pet">
+      <span>🐾</span>
+      <span>Quest Buddy</span>
+    </button>
+
+    <button class="nav-item" data-page="achievements">
+      <span>🏆</span>
+      <span>Achievements</span>
+    </button>
+
+    <button class="nav-item" data-page="stats">
+      <span>📊</span>
+      <span>Statistics</span>
+    </button>
+
   </nav>
-  <div class="buddy-card">
-    <div class="buddy-lbl">Your Buddy</div>
-    <div class="buddy-name" id="sbPetName">Peppy</div>
-    <div class="buddy-lvlb" id="sbPetLvl">Level 1</div>
-    <div class="buddy-emoji" id="sbPetEmoji">🐼</div>
-    <div style="font-size:.56rem;color:var(--tm);display:flex;justify-content:space-between;margin-bottom:3px;margin-top:5px"><span>⚡</span><span id="sbEnergy">80/100</span></div>
-    <div class="bar-track h6"><div class="bar-fill c-gold" id="sbEnergyBar" style="width:80%"></div></div>
-    <div style="font-size:.56rem;color:var(--td);margin-top:3px">Give love to refill</div>
-    <button class="give-btn" id="giveBtn">Give Love 💜</button>
+
+  <div class="sidebar-bottom">
+
+    <div class="pet-mini glass">
+      <span id="sidebarPet">🐼</span>
+
+      <div>
+        <strong id="sidebarPetName">Peppy</strong>
+        <small id="sidebarPetLevel">Level 1</small>
+      </div>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn">
+      🚪 Logout
+    </button>
+
   </div>
-  <div class="logout-btn" id="logoutBtn">🚪 Logout</div>
+
 </aside>
 
-<main class="main">
 
-<!-- HOME -->
-<div class="page active" id="page-home">
-  <div class="topbar">
-    <div><h1 id="homeGreet">Good Morning! 👋</h1><p id="homeSub">Every task you complete, makes you stronger!</p></div>
-    <div class="topbar-r">
-      <div class="sp" id="streakPill"><span>🔥</span><div><div class="sv" id="streakVal">0</div><div class="sl">Streak</div></div></div>
-      <div class="sp" id="gemsPill"><span>💎</span><div><div class="sv" id="gemsVal">0</div><div class="sl">Gems</div></div></div>
-      <div class="avatar-btn" id="avatarBtn">👨‍💻</div>
-    </div>
-  </div>
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-deco" id="heroDeco">🌳🐼</div>
-    <div class="hero-c">
-      <div style="font-size:.66rem;color:var(--pl);font-weight:700;text-transform:uppercase;letter-spacing:.08em">Level</div>
-      <div style="font-size:2.5rem;font-weight:900;line-height:1" id="heroLvl">1</div>
-      <div style="font-size:.88rem;font-weight:700;color:var(--pl);margin-bottom:6px" id="heroRole">Beginner</div>
-      <div style="font-size:.66rem;color:var(--tm);margin-bottom:3px" id="heroXpLbl">0 / 1000 XP</div>
-      <div class="bar-track h6" style="width:170px"><div class="bar-fill c-gold" id="heroXpBar" style="width:0%"></div></div>
-      <button class="hero-btn" id="heroProgBtn">View Progress</button>
-    </div>
-    <div class="hero-quote">"Discipline today,<br>Success tomorrow." ✨</div>
-  </div>
-  <div class="g2">
-    <div class="card">
-      <div class="ch"><div class="ct">🎯 Today's Quests</div><div class="bdg" id="questBadge">0/0 Done</div></div>
-      <div id="questList"></div>
-      <button class="add-btn" id="addQuestBtnHome">+ Add New Quest</button>
-    </div>
-    <div class="card">
-      <div class="ch"><div class="ct">🌿 Your Garden</div><button class="vb" id="viewGardenBtn">View All</button></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="homeGarden"></div>
-    </div>
-  </div>
-  <div class="g3">
-    <div class="streak-card">
-      <div style="font-size:.86rem;font-weight:800">🔥 Daily Streak</div>
-      <div style="font-size:2rem;font-weight:900" id="streakDays">0 Days</div>
-      <div style="font-size:.68rem;color:var(--gdl);font-weight:600" id="streakSub">Start your streak today!</div>
-      <div class="gift" id="giftBtn">🎁</div>
-      <div class="days-row" id="daysRow"></div>
-    </div>
-    <div class="card" style="text-align:center">
-      <div class="ch" style="flex-direction:column;gap:1px;align-items:center">
-        <div class="ct">XP Progress</div>
-        <div style="font-size:.7rem;color:var(--tm)">Level <span id="xpLvl">1</span></div>
-        <div style="font-size:.62rem;color:var(--td)" id="xpVals">0/1000 XP</div>
-      </div>
-      <div class="ring-wrap">
-        <svg width="104" height="104" viewBox="0 0 104 104">
-          <circle cx="52" cy="52" r="42" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
-          <circle cx="52" cy="52" r="42" fill="none" stroke="url(#rg)" stroke-width="8" stroke-dasharray="263.9" id="xpCircle" stroke-dashoffset="263.9" stroke-linecap="round"/>
-          <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#7c3aed"/><stop offset="100%" style="stop-color:#a855f7"/></linearGradient></defs>
-        </svg>
-        <div class="ring-center"><div style="font-size:1.4rem;font-weight:900" id="xpPct">0%</div><div style="font-size:.54rem;color:var(--tm)">Complete</div></div>
-      </div>
-      <div style="font-size:.68rem;color:var(--pl);font-weight:600" id="xpMsg">Let's get started! 🚀</div>
-    </div>
-    <div class="card">
-      <div class="ch"><div class="ct">🏆 Achievements</div><button class="vb" id="viewAchBtn">View All</button></div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px" id="homeAchGrid"></div>
-      <div style="font-size:.68rem;color:var(--tm);margin-bottom:4px" id="achLbl">0/18 Unlocked</div>
-      <div class="bar-track h6"><div class="bar-fill c-orange" id="achBar" style="width:0%"></div></div>
-    </div>
-  </div>
-  <div class="g2b">
-    <div class="card">
-      <div class="ch"><div class="ct">🔔 Reminders</div><button class="vb" id="addRemBtn">+ Add</button></div>
-      <div id="reminderList"></div>
-    </div>
-    <div class="moti" id="motiCard">
-      <div style="font-size:.86rem;font-weight:800">✨ Motivation Boost</div>
-      <div class="moti-q" id="motiQ">"Loading your quote..."</div>
-      <div style="font-size:.68rem;color:var(--tm)" id="motiA">— TaskQuest</div>
-      <div style="font-size:.58rem;color:var(--td);margin-top:5px">Click for new quote</div>
-      <div class="moti-char" id="motiChar">🐼</div>
-    </div>
-  </div>
-</div>
+<!-- MAIN CONTENT -->
+<main class="main-content">
 
-<!-- QUESTS -->
-<div class="page" id="page-quests">
-  <div class="topbar"><div><h1>🎯 Quests</h1><p>Complete quests to earn XP!</p></div><div class="topbar-r"><button class="add-btn" style="width:auto;margin:0;padding:8px 16px;border-radius:18px" id="addQuestBtnPage">+ New Quest</button></div></div>
-  <div style="display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap" id="questTabs">
-    <div class="vb" style="padding:6px 14px;background:var(--p);color:#fff;border-color:var(--p)" data-filter="all">All</div>
-    <div class="vb" style="padding:6px 14px" data-filter="active">Active</div>
-    <div class="vb" style="padding:6px 14px" data-filter="done">Completed</div>
-  </div>
-  <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap" id="catFilters">
-    <div class="vb" style="padding:4px 10px;background:rgba(124,58,237,.2);color:var(--pl);border-color:var(--pl)" data-cat="all">All</div>
-    <div class="vb" style="padding:4px 10px" data-cat="coding">💻 Coding</div>
-    <div class="vb" style="padding:4px 10px" data-cat="learning">📖 Learning</div>
-    <div class="vb" style="padding:4px 10px" data-cat="health">❤️ Health</div>
-    <div class="vb" style="padding:4px 10px" data-cat="mindfulness">🧘 Mindfulness</div>
-    <div class="vb" style="padding:4px 10px" data-cat="other">⭐ Other</div>
-  </div>
-  <div class="g2">
-    <div class="card">
-      <div class="ch"><div class="ct">📋 Quest List</div><div class="bdg" id="qPageBdg">0/0</div></div>
-      <div id="questPageList"></div>
-      <button class="add-btn" id="addQuestBtnPage2">+ Add Quest</button>
-    </div>
+  <!-- TOPBAR -->
+  <header class="topbar">
+
     <div>
-      <div class="card" style="margin-bottom:12px">
-        <div class="ch"><div class="ct">📈 Stats</div></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div style="background:var(--bgc2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:1.4rem;font-weight:900;color:var(--pl)" id="qs-total">0</div><div style="font-size:.6rem;color:var(--tm)">Total</div></div>
-          <div style="background:var(--bgc2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:1.4rem;font-weight:900;color:var(--gn)" id="qs-done">0</div><div style="font-size:.6rem;color:var(--tm)">Done</div></div>
-          <div style="background:var(--bgc2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:1.4rem;font-weight:900;color:var(--gdl)" id="qs-xp">0</div><div style="font-size:.6rem;color:var(--tm)">XP Earned</div></div>
-          <div style="background:var(--bgc2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:1.4rem;font-weight:900;color:var(--or)" id="qs-pct">0%</div><div style="font-size:.6rem;color:var(--tm)">Completion</div></div>
+      <p class="eyebrow">YOUR ADVENTURE</p>
+      <h2 id="pageTitle">Good morning, Hero! 👋</h2>
+    </div>
+
+    <div class="topbar-actions">
+
+      <!-- Theme Switcher -->
+      <div class="theme-switcher">
+
+        <button class="icon-btn theme-toggle" id="themeToggle">
+          <span id="themeIcon">🎨</span>
+        </button>
+
+        <div class="theme-panel glass" id="themePanel">
+
+          <h4>✨ Customize Theme</h4>
+
+          <div class="theme-colors">
+
+            <button class="theme-color active" data-theme="purple">
+              <span class="color-preview purple"></span>
+              <span>Purple Quest</span>
+            </button>
+
+            <button class="theme-color" data-theme="ocean">
+              <span class="color-preview ocean"></span>
+              <span>Ocean Wave</span>
+            </button>
+
+            <button class="theme-color" data-theme="sunset">
+              <span class="color-preview sunset"></span>
+              <span>Sunset Fire</span>
+            </button>
+
+            <button class="theme-color" data-theme="neon">
+              <span class="color-preview neon"></span>
+              <span>Neon Cyber</span>
+            </button>
+
+          </div>
+
+          <div class="theme-divider"></div>
+
+          <button class="mode-btn" id="modeToggle">
+            <span id="modeIcon">🌙</span>
+            <span id="modeText">Dark Mode</span>
+          </button>
+
         </div>
+
       </div>
-      <div class="card">
-        <div class="ch"><div class="ct">🔥 This Week</div></div>
-        <div class="days-row" id="questWeekRow"></div>
+
+      <div class="gems-display">
+        💎 <span id="gemsDisplay">0</span>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- GARDEN -->
-<div class="page" id="page-garden">
-  <div class="topbar"><div><h1>🌿 Garden</h1><p>Water your skills every day to grow!</p></div><div class="topbar-r"><div class="sp"><span>💎</span><div><div class="sv" id="gardenGems">0</div><div class="sl">Gems</div></div></div><button class="add-btn" style="width:auto;margin:0;padding:8px 16px;border-radius:18px" id="addPlantBtn">+ Plant</button></div></div>
-  <div class="g3" style="margin-bottom:14px">
-    <div class="card" style="text-align:center"><div style="font-size:1.7rem;font-weight:900;color:var(--gn)" id="g-total">0</div><div style="font-size:.68rem;color:var(--tm)">Plants</div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.7rem;font-weight:900;color:var(--bl)" id="g-watered">0</div><div style="font-size:.68rem;color:var(--tm)">Times Watered</div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.7rem;font-weight:900;color:var(--gdl)" id="g-bloomed">0</div><div style="font-size:.68rem;color:var(--tm)">Bloomed</div></div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" id="gardenBig" class="garden-grid3"></div>
-</div>
-
-<!-- PET -->
-<div class="page" id="page-pet">
-  <div class="topbar"><div><h1>🐾 Your Pet</h1><p>Care for your buddy to unlock bonuses!</p></div><div class="topbar-r"><div class="sp"><span>💎</span><div><div class="sv" id="petGems">0</div><div class="sl">Gems</div></div></div></div></div>
-  <div style="background:linear-gradient(135deg,#1a0a3d,#0d3d0d 80%);border:1px solid var(--bdr);border-radius:18px;padding:26px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden">
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 50% 80%,rgba(34,197,94,.1),transparent)"></div>
-    <div style="position:relative;z-index:2">
-      <div style="display:inline-block;background:var(--p);color:#fff;font-size:.68rem;font-weight:700;padding:3px 11px;border-radius:20px;margin-bottom:7px" id="petBadge">Peppy the Panda</div>
-      <div style="font-size:6.5rem;cursor:pointer;transition:transform .2s;display:inline-block;filter:drop-shadow(0 8px 22px rgba(124,58,237,.4))" id="petBigEmoji">🐼</div>
-      <div style="margin-top:7px;font-size:1.25rem;font-weight:900;background:linear-gradient(135deg,var(--gd),var(--gdl));-webkit-background-clip:text;-webkit-text-fill-color:transparent" id="petLvlTxt">Level 1</div>
-      <div style="font-size:.74rem;color:var(--tm);margin-top:3px" id="petMoodMsg">"I'm happy when you complete quests! 🎯"</div>
-      <div style="margin-top:11px;display:flex;gap:9px;justify-content:center">
-        <div style="background:rgba(255,255,255,.1);border-radius:11px;padding:6px 12px;font-size:.68rem;font-weight:700" id="petMoodBadge">😊 Happy</div>
-        <div style="background:rgba(255,255,255,.1);border-radius:11px;padding:6px 12px;font-size:.68rem;font-weight:700">⚡ <span id="petEnTxt">80</span>/100</div>
+      <div class="avatar-display" id="avatarDisplay">
+        🧑‍💻
       </div>
+
     </div>
-  </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px" class="pet2">
-    <div class="card" style="text-align:center"><div style="font-size:1.4rem">❤️</div><div style="font-size:1rem;font-weight:800;margin:3px 0" id="petHpVal">85</div><div style="font-size:.6rem;color:var(--tm)">Health</div><div class="bar-track h6" style="margin-top:5px"><div class="bar-fill c-red" id="petHpBar" style="width:85%"></div></div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.4rem">⚡</div><div style="font-size:1rem;font-weight:800;margin:3px 0" id="petEnVal">80</div><div style="font-size:.6rem;color:var(--tm)">Energy</div><div class="bar-track h6" style="margin-top:5px"><div class="bar-fill c-gold" id="petEnBar" style="width:80%"></div></div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.4rem">😊</div><div style="font-size:1rem;font-weight:800;margin:3px 0" id="petMdVal">90</div><div style="font-size:.6rem;color:var(--tm)">Mood</div><div class="bar-track h6" style="margin-top:5px"><div class="bar-fill c-purple" id="petMdBar" style="width:90%"></div></div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.4rem">🍖</div><div style="font-size:1rem;font-weight:800;margin:3px 0" id="petFdVal">60</div><div style="font-size:.6rem;color:var(--tm)">Hunger</div><div class="bar-track h6" style="margin-top:5px"><div class="bar-fill c-orange" id="petFdBar" style="width:60%"></div></div></div>
-  </div>
-  <div style="font-size:.86rem;font-weight:800;margin-bottom:9px">🎮 Actions</div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
-    <div class="pa" id="pa-feed"><div style="font-size:1.6rem">🍎</div><div style="font-size:.7rem;font-weight:700;margin-top:4px">Feed</div><div style="font-size:.58rem;color:var(--tm)">−10 💎</div></div>
-    <div class="pa" id="pa-play"><div style="font-size:1.6rem">🎾</div><div style="font-size:.7rem;font-weight:700;margin-top:4px">Play</div><div style="font-size:.58rem;color:var(--tm)">Free</div></div>
-    <div class="pa" id="pa-bath"><div style="font-size:1.6rem">🛁</div><div style="font-size:.7rem;font-weight:700;margin-top:4px">Bath</div><div style="font-size:.58rem;color:var(--tm)">−5 💎</div></div>
-    <div class="pa" id="pa-sleep"><div style="font-size:1.6rem">😴</div><div style="font-size:.7rem;font-weight:700;margin-top:4px">Sleep</div><div style="font-size:.58rem;color:var(--tm)">Free</div></div>
-    <div class="pa" id="pa-train"><div style="font-size:1.6rem">💪</div><div style="font-size:.7rem;font-weight:700;margin-top:4px">Train</div><div style="font-size:.58rem;color:var(--tm)">−15 💎</div></div>
-    <div class="pa" id="pa-hug"><div style="font-size:1.6rem">🤗</div><div style="font-size:.7rem;font-weight:700;margin-top:4px">Hug</div><div style="font-size:.58rem;color:var(--tm)">Free</div></div>
-  </div>
-</div>
 
-<!-- ACHIEVEMENTS -->
-<div class="page" id="page-achievements">
-  <div class="topbar"><div><h1>🏆 Achievements</h1><p>Unlock badges by completing challenges!</p></div><div class="topbar-r"><div class="sp"><span>🏅</span><div><div class="sv" id="achCount">0</div><div class="sl">Unlocked</div></div></div></div></div>
-  <div class="g3" style="margin-bottom:14px">
-    <div class="card" style="text-align:center"><div style="font-size:1.7rem;font-weight:900;color:var(--gn)" id="ach-u">0</div><div style="font-size:.68rem;color:var(--tm)">Unlocked</div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.7rem;font-weight:900;color:var(--td)" id="ach-l">18</div><div style="font-size:.68rem;color:var(--tm)">Locked</div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.7rem;font-weight:900;color:var(--gdl)" id="ach-p">0%</div><div style="font-size:.68rem;color:var(--tm)">Completion</div></div>
-  </div>
-  <div style="display:flex;gap:7px;margin-bottom:12px" id="achFilter">
-    <div class="vb" style="padding:6px 14px;background:var(--p);color:#fff;border-color:var(--p)" data-af="all">All</div>
-    <div class="vb" style="padding:6px 14px" data-af="unlocked">Unlocked</div>
-    <div class="vb" style="padding:6px 14px" data-af="locked">Locked</div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px" id="achPageGrid"></div>
-</div>
+  </header>
 
-<!-- STATS -->
-<div class="page" id="page-stats">
-  <div class="topbar"><div><h1>📊 Statistics</h1><p>Track your progress!</p></div></div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px" class="stat4">
-    <div class="card" style="text-align:center"><div style="font-size:1.5rem">⚡</div><div style="font-size:1.4rem;font-weight:900" id="st-xp">0</div><div style="font-size:.6rem;color:var(--tm)">Total XP</div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.5rem">🎯</div><div style="font-size:1.4rem;font-weight:900" id="st-q">0</div><div style="font-size:.6rem;color:var(--tm)">Quests Done</div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.5rem">🔥</div><div style="font-size:1.4rem;font-weight:900" id="st-str">0</div><div style="font-size:.6rem;color:var(--tm)">Day Streak</div></div>
-    <div class="card" style="text-align:center"><div style="font-size:1.5rem">💎</div><div style="font-size:1.4rem;font-weight:900" id="st-gems">0</div><div style="font-size:.6rem;color:var(--tm)">Gems</div></div>
-  </div>
-  <div class="g2">
-    <div class="card"><div class="ch"><div class="ct">📅 XP This Week</div></div><div class="chart-bars" id="weekChart"></div><div style="display:flex;gap:6px" id="weekLbls"></div></div>
-    <div class="card"><div class="ch"><div class="ct">🧠 Skill Progress</div></div><div id="skillBars"></div></div>
-  </div>
-  <div class="g2">
-    <div class="card"><div class="ch"><div class="ct">📂 Categories</div></div><div id="catBreak"></div></div>
-    <div class="card"><div class="ch"><div class="ct">🏅 Records</div></div><div id="records"></div></div>
-  </div>
-</div>
 
-<!-- LEADERBOARD -->
-<div class="page" id="page-leaderboard">
-  <div class="topbar"><div><h1>🥇 Leaderboard</h1><p>How do you rank among others?</p></div><div class="topbar-r"><div class="sp"><span>🏆</span><div><div class="sv" id="myRank">#—</div><div class="sl">Your Rank</div></div></div></div></div>
-  <div style="background:linear-gradient(135deg,#1a0a3d,#3b0764);border:1px solid var(--bdr);border-radius:16px;padding:18px;margin-bottom:14px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap" id="lbPodium"></div>
-  <div class="card"><div class="ch"><div class="ct">📋 Rankings</div></div><div id="lbList"></div></div>
-</div>
+  <!-- DASHBOARD -->
+  <section class="page active" id="dashboard">
 
-<!-- SETTINGS -->
-<div class="page" id="page-settings">
-  <div class="topbar"><div><h1>⚙️ Settings</h1><p>Customize your experience</p></div></div>
-  <div class="g2b">
-    <div>
-      <div style="font-size:.7rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">👤 Profile</div>
-      <div class="s-row" id="editProfileBtn"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-blue">👤</div><div><div style="font-size:.8rem;font-weight:700">Edit Profile</div><div style="font-size:.6rem;color:var(--tm)" id="profileSub">Name, role, city</div></div></div><span style="color:var(--td)">›</span></div>
-      <div class="s-row" id="editPetBtn"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-purple">🐾</div><div><div style="font-size:.8rem;font-weight:700">Change Buddy</div><div style="font-size:.6rem;color:var(--tm)" id="petSub">Your buddy</div></div></div><span style="color:var(--td)">›</span></div>
-      <div class="s-row" id="chgPassBtn"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-gold">🔒</div><div><div style="font-size:.8rem;font-weight:700">Change Password</div><div style="font-size:.6rem;color:var(--tm)">Update password</div></div></div><span style="color:var(--td)">›</span></div>
-      <div style="font-size:.7rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">🔔 Notifications</div>
-      <div class="s-row"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-purple">🔔</div><div><div style="font-size:.8rem;font-weight:700">Push Notifications</div></div></div><div class="toggle on" data-key="notif"></div></div>
-      <div class="s-row"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-orange">🔥</div><div><div style="font-size:.8rem;font-weight:700">Streak Alerts</div></div></div><div class="toggle on" data-key="streakAlert"></div></div>
-      <div class="s-row"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-green">🔊</div><div><div style="font-size:.8rem;font-weight:700">Sound Effects</div></div></div><div class="toggle on" data-key="sound"></div></div>
+    <div class="hero-banner glass">
+
+      <div class="hero-info">
+
+        <div class="level-badge">
+          <span>LVL</span>
+          <strong id="levelDisplay">1</strong>
+        </div>
+
+        <div>
+
+          <h1 id="heroGreeting">Ready for today's quest?</h1>
+
+          <p>
+            Complete quests, earn XP, grow your garden,
+            and level up your life.
+          </p>
+
+          <div class="xp-area">
+
+            <div class="xp-label">
+              <span id="xpText">0 / 500 XP</span>
+              <span id="xpPercent">0%</span>
+            </div>
+
+            <div class="xp-bar">
+              <div id="xpBar"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-pet" id="heroPet">
+        🐼
+      </div>
+
     </div>
-    <div>
-      <div style="font-size:.7rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">📊 Data</div>
-      <div class="s-row" id="exportBtn"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-blue">📤</div><div><div style="font-size:.8rem;font-weight:700">Export Data</div><div style="font-size:.6rem;color:var(--tm)">Download as JSON</div></div></div><span style="color:var(--td)">›</span></div>
-      <div class="s-row" id="resetBtn"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-orange">🔄</div><div><div style="font-size:.8rem;font-weight:700">Reset Progress</div><div style="font-size:.6rem;color:var(--tm)">Start fresh</div></div></div><span style="color:var(--td)">›</span></div>
-      <div class="s-row" id="deleteBtn"><div style="display:flex;align-items:center;gap:9px"><div class="s-icon si-red">🗑️</div><div><div style="font-size:.8rem;font-weight:700">Delete Account</div><div style="font-size:.6rem;color:var(--tm)">Permanent</div></div></div><span style="color:var(--td)">›</span></div>
-      <div style="font-size:.7rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">ℹ️ About</div>
-      <div class="card"><div style="font-size:.82rem;font-weight:700">⚡ TaskQuest v3.0</div><div style="font-size:.68rem;color:var(--tm);margin-top:3px">Logged in as: <strong id="settingsUser">—</strong></div></div>
+
+
+    <div class="dashboard-grid">
+
+      <!-- Quests -->
+      <div class="dashboard-card glass quests-card">
+
+        <div class="card-header">
+
+          <div>
+            <p class="eyebrow">TODAY'S MISSIONS</p>
+            <h3>Active Quests</h3>
+          </div>
+
+          <button class="small-btn" id="quickAddQuest">
+            + Add
+          </button>
+
+        </div>
+
+        <div class="quest-list" id="dashboardQuestList"></div>
+
+      </div>
+
+
+      <!-- Daily Streak -->
+      <div class="dashboard-card glass streak-card">
+
+        <div class="card-header">
+
+          <div>
+            <p class="eyebrow">CONSISTENCY</p>
+            <h3>Daily Streak</h3>
+          </div>
+
+          <span class="fire-icon">🔥</span>
+
+        </div>
+
+        <div class="streak-number">
+          <strong id="streakDisplay">0</strong>
+          <span>days</span>
+        </div>
+
+        <p id="streakMessage">
+          Start your streak today!
+        </p>
+
+        <div class="week-days" id="weekDays"></div>
+
+      </div>
+
+
+      <!-- Garden -->
+      <div class="dashboard-card glass garden-card">
+
+        <div class="card-header">
+
+          <div>
+            <p class="eyebrow">FOCUS GARDEN</p>
+            <h3>Your Growth</h3>
+          </div>
+
+          <button class="small-btn" data-page-go="garden">
+            View →
+          </button>
+
+        </div>
+
+        <div class="mini-garden" id="miniGarden"></div>
+
+      </div>
+
+
+      <!-- Pet -->
+      <div class="dashboard-card glass buddy-card">
+
+        <div class="buddy-main">
+
+          <div class="buddy-pet" id="dashboardPet">
+            🐼
+          </div>
+
+          <div>
+
+            <p class="eyebrow">QUEST BUDDY</p>
+
+            <h3 id="buddyName">Peppy</h3>
+
+            <p id="buddyMood">
+              Feeling awesome! 😊
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="energy-bar">
+          <div id="energyBar"></div>
+        </div>
+
+        <button class="primary-btn full-btn" data-page-go="pet">
+          Visit Buddy 🐾
+        </button>
+
+      </div>
+
     </div>
-  </div>
-</div>
+
+
+    <!-- Daily quote -->
+    <div class="quote-card glass" id="quoteCard">
+
+      <span class="quote-icon">✦</span>
+
+      <div>
+
+        <p id="quoteText">
+          "Success is the sum of small efforts repeated every day."
+        </p>
+
+        <small id="quoteAuthor">
+          — Robert Collier
+        </small>
+
+      </div>
+
+      <span class="refresh-quote">↻</span>
+
+    </div>
+
+  </section>
+
+
+  <!-- QUESTS PAGE -->
+  <section class="page" id="quests">
+
+    <div class="page-heading">
+
+      <div>
+        <p class="eyebrow">YOUR MISSIONS</p>
+        <h1>Quest Board 🎯</h1>
+      </div>
+
+      <button class="primary-btn" id="addQuestBtn">
+        + New Quest
+      </button>
+
+    </div>
+
+    <div class="quest-filters">
+
+      <button class="filter-btn active" data-filter="all">
+        All
+      </button>
+
+      <button class="filter-btn" data-filter="active">
+        Active
+      </button>
+
+      <button class="filter-btn" data-filter="completed">
+        Completed
+      </button>
+
+    </div>
+
+    <div class="quest-page-list" id="questPageList"></div>
+
+  </section>
+
+
+  <!-- GARDEN PAGE -->
+  <section class="page" id="garden">
+
+    <div class="page-heading">
+
+      <div>
+        <p class="eyebrow">PRODUCTIVITY GROWTH</p>
+        <h1>Focus Garden 🌱</h1>
+      </div>
+
+      <div class="gems-display">
+        💎 <span id="gardenGems">0</span>
+      </div>
+
+    </div>
+
+    <p class="page-description">
+      Water your plants by staying productive. Every completed quest
+      helps your garden grow!
+    </p>
+
+    <div class="garden-grid" id="gardenGrid"></div>
+
+  </section>
+
+
+  <!-- PET PAGE -->
+  <section class="page" id="pet">
+
+    <div class="page-heading">
+
+      <div>
+        <p class="eyebrow">YOUR COMPANION</p>
+        <h1>Quest Buddy 🐾</h1>
+      </div>
+
+    </div>
+
+    <div class="pet-page-grid">
+
+      <div class="pet-profile-card glass">
+
+        <div class="pet-big" id="petBig">
+          🐼
+        </div>
+
+        <h2 id="petName">Peppy</h2>
+
+        <p id="petLevel">
+          Level 1 Adventurer
+        </p>
+
+        <div class="pet-mood-badge" id="petMoodBadge">
+          😊 Happy
+        </div>
+
+      </div>
+
+
+      <div class="pet-stats-card glass">
+
+        <h3>Buddy Stats</h3>
+
+        <div class="stat-row">
+
+          <div>
+            <span>⚡ Energy</span>
+            <strong id="energyValue">80</strong>
+          </div>
+
+          <div class="stat-progress">
+            <div id="energyProgress"></div>
+          </div>
+
+        </div>
+
+        <div class="stat-row">
+
+          <div>
+            <span>❤️ Health</span>
+            <strong id="healthValue">90</strong>
+          </div>
+
+          <div class="stat-progress">
+            <div id="healthProgress"></div>
+          </div>
+
+        </div>
+
+        <div class="stat-row">
+
+          <div>
+            <span>😊 Mood</span>
+            <strong id="moodValue">85</strong>
+          </div>
+
+          <div class="stat-progress">
+            <div id="moodProgress"></div>
+          </div>
+
+        </div>
+
+        <div class="pet-actions">
+
+          <button class="action-btn" data-pet-action="feed">
+            🍎 Feed
+          </button>
+
+          <button class="action-btn" data-pet-action="play">
+            🎮 Play
+          </button>
+
+          <button class="action-btn" data-pet-action="rest">
+            😴 Rest
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ACHIEVEMENTS -->
+  <section class="page" id="achievements">
+
+    <div class="page-heading">
+
+      <div>
+        <p class="eyebrow">YOUR COLLECTION</p>
+        <h1>Achievements 🏆</h1>
+      </div>
+
+    </div>
+
+    <div class="achievement-grid" id="achievementGrid"></div>
+
+  </section>
+
+
+  <!-- STATS -->
+  <section class="page" id="stats">
+
+    <div class="page-heading">
+
+      <div>
+        <p class="eyebrow">YOUR PROGRESS</p>
+        <h1>Hero Statistics 📊</h1>
+      </div>
+
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat-card glass">
+        <span>🎯</span>
+        <strong id="totalQuestsStat">0</strong>
+        <small>Total Quests</small>
+      </div>
+
+      <div class="stat-card glass">
+        <span>✅</span>
+        <strong id="completedQuestsStat">0</strong>
+        <small>Completed</small>
+      </div>
+
+      <div class="stat-card glass">
+        <span>⚡</span>
+        <strong id="totalXpStat">0</strong>
+        <small>Total XP</small>
+      </div>
+
+      <div class="stat-card glass">
+        <span>🔥</span>
+        <strong id="streakStat">0</strong>
+        <small>Day Streak</small>
+      </div>
+
+    </div>
+
+  </section>
 
 </main>
-</div><!-- appScreen -->
+```
 
-<!-- BOTTOM NAV -->
-<nav class="bnav" id="bnav">
-  <div class="bni active" data-page="home"><span class="bi">🏠</span>Home</div>
-  <div class="bni" data-page="quests"><span class="bi">🎯</span>Quests</div>
-  <div class="bnplus" id="bnPlus">+</div>
-  <div class="bni" data-page="garden"><span class="bi">🌿</span>Garden</div>
-  <div class="bni" data-page="pet"><span class="bi">🐾</span>Pet</div>
-</nav>
+  </div>
 
-<!-- MODALS -->
-<div class="overlay" id="addQuestModal"><div class="modal"><button class="mclose" id="closeAQM">✕</button><h3>🎯 Add New Quest</h3><div class="mf"><label>Quest Name</label><input type="text" id="qName" placeholder="e.g. Study System Design"></div><div class="mf"><label>Description</label><input type="text" id="qDesc" placeholder="e.g. Deep dive..."></div><div class="mf"><label>XP Reward</label><select id="qXp"><option value="10">+10 XP (Easy)</option><option value="20">+20 XP (Normal)</option><option value="30" selected>+30 XP (Medium)</option><option value="40">+40 XP (Hard)</option><option value="50">+50 XP (Epic)</option></select></div><div class="mf"><label>Category</label><select id="qCat"><option value="coding|💻|purple">💻 Coding</option><option value="learning|📖|indigo">📖 Learning</option><option value="health|❤️|red">❤️ Health</option><option value="mindfulness|🧘|teal">🧘 Mindfulness</option><option value="other|⭐|gold">⭐ Other</option></select></div><div style="display:flex;gap:8px;margin-top:12px"><button class="mbtn ca" id="cancelAQM">Cancel</button><button class="mbtn pr" id="confirmAQM">Add Quest ✨</button></div></div></div>
+  <!-- ADD QUEST MODAL -->
 
-<div class="overlay" id="addRemModal"><div class="modal"><button class="mclose" id="closeARM">✕</button><h3>🔔 Add Reminder</h3><div class="mf"><label>Title</label><input type="text" id="remTitle" placeholder="e.g. Mock Interview"></div><div class="mf"><label>Time</label><input type="text" id="remTime" placeholder="e.g. Today, 5:00 PM"></div><div class="mf"><label>Color</label><select id="remColor"><option value="purple">Purple</option><option value="orange">Orange</option><option value="blue">Blue</option><option value="green">Green</option></select></div><div style="display:flex;gap:8px;margin-top:12px"><button class="mbtn ca" id="cancelARM">Cancel</button><button class="mbtn pr" id="confirmARM">Add Reminder</button></div></div></div>
+  <div class="modal-overlay" id="questModal">
 
-<div class="overlay" id="addPlantModal"><div class="modal"><button class="mclose" id="closeAPM">✕</button><h3>🌱 Add Plant</h3><div class="mf"><label>Skill Name</label><input type="text" id="plantName" placeholder="e.g. TypeScript"></div><div class="mf"><label>Plant Type</label><select id="plantEmoji"><option value="🌱">🌱 Seedling</option><option value="🌿">🌿 Sprout</option><option value="🌺">🌺 Flower</option><option value="🌻">🌻 Sunflower</option><option value="🌳">🌳 Tree</option><option value="🪴">🪴 Potted</option></select></div><div style="display:flex;gap:8px;margin-top:12px"><button class="mbtn ca" id="cancelAPM">Cancel</button><button class="mbtn pr" id="confirmAPM">Plant it! 🌱</button></div></div></div>
+```
+<div class="modal glass">
 
-<div class="overlay" id="remDetailModal"><div class="modal"><button class="mclose" id="closeRDM">✕</button><h3>🔔 Reminder</h3><div style="background:var(--bgc2);border-radius:11px;padding:12px;margin-bottom:11px"><div style="font-size:.96rem;font-weight:700" id="remDName"></div><div style="font-size:.73rem;color:var(--tm);margin-top:3px" id="remDTime"></div></div><div style="display:flex;gap:8px"><button class="mbtn ca" id="snoozeBtn">⏰ Snooze</button><button class="mbtn pr" id="doneRemBtn">✓ Done!</button></div></div></div>
+  <button class="modal-close" id="closeModal">×</button>
 
-<div class="overlay" id="progressModal"><div class="modal"><button class="mclose" id="closePM">✕</button><h3>📊 Your Progress</h3><div id="progressDetails"></div><button class="mbtn pr" style="width:100%;margin-top:12px" id="closePMOk">Awesome! 🚀</button></div></div>
+  <div class="modal-icon">🎯</div>
 
-<div class="overlay" id="editProfileModal"><div class="modal"><button class="mclose" id="closeEPM">✕</button><h3>👤 Edit Profile</h3><div class="mf"><label>Full Name</label><input type="text" id="ep-name" placeholder="Your name"></div><div class="mf"><label>Role</label><input type="text" id="ep-role" placeholder="e.g. Full Stack Developer"></div><div class="mf"><label>City</label><input type="text" id="ep-city" placeholder="e.g. Chennai, India"></div><div class="mf"><label>Bio</label><textarea id="ep-bio" placeholder="About you..."></textarea></div><div style="display:flex;gap:8px;margin-top:12px"><button class="mbtn ca" id="cancelEPM">Cancel</button><button class="mbtn pr" id="saveEPM">Save Changes</button></div></div></div>
+  <h2>Create New Quest</h2>
 
-<div class="overlay" id="editPetModal"><div class="modal"><button class="mclose" id="closeEPetM">✕</button><h3>🐾 Change Buddy</h3><div class="ob-pets" style="grid-template-columns:repeat(4,1fr)" id="editPetGrid"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="mbtn ca" id="cancelEPetM">Cancel</button><button class="mbtn pr" id="saveEPetM">Save Buddy</button></div></div></div>
+  <p>Turn your goal into an adventure.</p>
 
-<div class="overlay" id="chgPassModal"><div class="modal"><button class="mclose" id="closeCPM">✕</button><h3>🔒 Change Password</h3><div class="mf"><label>Current Password</label><input type="password" id="cp-old" placeholder="Current password"></div><div class="mf"><label>New Password</label><input type="password" id="cp-new" placeholder="Min 4 characters"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="mbtn ca" id="cancelCPM">Cancel</button><button class="mbtn pr" id="saveCPM">Update Password</button></div></div></div>
+  <label>Quest Name</label>
 
-<div class="overlay" id="resetModal"><div class="modal"><button class="mclose" id="closeRM">✕</button><h3 style="color:var(--or)">⚠️ Reset Progress</h3><p style="font-size:.8rem;color:var(--tm);margin-bottom:12px">Resets all XP, quests and gems. Cannot be undone!</p><div class="mf"><label>Type RESET to confirm</label><input type="text" id="resetConfirm" placeholder="RESET"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="mbtn ca" id="cancelRM">Cancel</button><button class="mbtn dn" id="confirmRM">Reset Everything</button></div></div></div>
+  <input
+    type="text"
+    id="questName"
+    placeholder="e.g. Study JavaScript for 30 minutes"
+  >
 
-<div class="overlay" id="deleteModal"><div class="modal"><button class="mclose" id="closeDM">✕</button><h3 style="color:var(--rd)">🗑️ Delete Account</h3><p style="font-size:.8rem;color:var(--tm);margin-bottom:12px">This permanently deletes your account and all data!</p><div style="display:flex;gap:8px"><button class="mbtn ca" id="cancelDM">Cancel</button><button class="mbtn dn" id="confirmDM">Delete Account</button></div></div></div>
+  <label>Category</label>
 
-<div class="lvlup" id="lvlupBanner"><div class="lvlup-box"><div style="font-size:3.2rem">🎉</div><div style="font-size:1.5rem;font-weight:900;color:var(--gdl);margin:5px 0 3px">LEVEL UP!</div><div style="font-size:.9rem;margin-bottom:13px">You reached <strong id="luLvl">Level 2</strong>!</div><button style="background:linear-gradient(90deg,var(--gd),var(--gdl));color:#1a0a3d;font-weight:800;font-size:.86rem;border:none;border-radius:18px;padding:9px 26px;cursor:pointer;font-family:'Nunito',sans-serif" id="claimLvlBtn">Claim Reward ⭐</button></div></div>
+  <select id="questCategory">
+    <option value="coding">💻 Coding</option>
+    <option value="learning">📚 Learning</option>
+    <option value="health">❤️ Health</option>
+    <option value="mindfulness">🧘 Mindfulness</option>
+    <option value="other">⭐ Other</option>
+  </select>
 
-<div class="toast" id="toast"></div>
+  <label>XP Reward</label>
+
+  <select id="questXp">
+    <option value="25">25 XP — Easy</option>
+    <option value="50" selected>50 XP — Normal</option>
+    <option value="100">100 XP — Hard</option>
+    <option value="200">200 XP — Epic</option>
+  </select>
+
+  <button class="primary-btn full-btn" id="saveQuest">
+    Add Quest ⚔️
+  </button>
+
+</div>
+```
+
+  </div>
+
+  <!-- TOAST -->
+
+  <div class="toast" id="toast"></div>
+
+  <!-- LEVEL UP -->
+
+  <div class="level-up-popup hidden" id="levelUpPopup">
+
+```
+<div class="level-up-card glass">
+
+  <div class="level-up-icon">🚀</div>
+
+  <p>LEVEL UP!</p>
+
+  <h1 id="newLevelText">Level 2</h1>
+
+  <button class="primary-btn" id="closeLevelUp">
+    Continue Adventure
+  </button>
+
+</div>
+```
+
+  </div>
 
   <script src="script.js"></script>
 
